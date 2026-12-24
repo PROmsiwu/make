@@ -5,7 +5,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: android-actions/setup-android@v3
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25b
       - run: |
           mkdir build && cd build
           cmake .. -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake \
@@ -13,5 +15,5 @@ jobs:
           make -j4
       - uses: actions/upload-artifact@v4
         with:
-          name: libLA7ZA.so
+          name: libLA7ZA
           path: build/libLA7ZA.so
